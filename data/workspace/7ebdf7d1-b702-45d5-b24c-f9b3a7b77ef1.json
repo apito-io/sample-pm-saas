@@ -1,0 +1,10 @@
+{
+  "_id": "7ebdf7d1-b702-45d5-b24c-f9b3a7b77ef1",
+  "description": "This is sample multiline content.",
+  "name": "Sample workspace",
+  "settings": {
+    "default_view": "List",
+    "time_tracking_enabled": true
+  },
+  "system_dashboard_id": "Sample system_dashboard_id for workspace"
+}

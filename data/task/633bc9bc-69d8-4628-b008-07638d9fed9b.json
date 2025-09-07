@@ -1,0 +1,28 @@
+{
+  "_id": "633bc9bc-69d8-4628-b008-07638d9fed9b",
+  "actual_hours": 835.814817435626,
+  "attachments": "https://images.unsplash.com/photo-1500000825498?w=800",
+  "checklist": [
+    {
+      "_id": "Sample _id for array",
+      "completed": true,
+      "item": "Sample item for array"
+    },
+    {
+      "_id": "Sample _id for array",
+      "completed": true,
+      "item": "Sample item for array"
+    },
+    {
+      "_id": "Sample _id for array",
+      "completed": true,
+      "item": "Sample item for array"
+    }
+  ],
+  "description": "This is sample multiline content.",
+  "due_date": "2025-03-31",
+  "estimated_hours": 650.989794357766,
+  "priority": "High",
+  "status": "In Progress",
+  "title": "Amazing task"
+}

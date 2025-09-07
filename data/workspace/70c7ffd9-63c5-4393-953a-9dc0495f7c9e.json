@@ -1,0 +1,10 @@
+{
+  "_id": "70c7ffd9-63c5-4393-953a-9dc0495f7c9e",
+  "description": "This is sample multiline content.",
+  "name": "workspace Name",
+  "settings": {
+    "default_view": "Calendar",
+    "time_tracking_enabled": true
+  },
+  "system_dashboard_id": "Sample system_dashboard_id for workspace"
+}

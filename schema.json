@@ -1,0 +1,424 @@
+{
+  "id": "pm_saas",
+  "name": "Project Management SaaS",
+  "description": "Multi-tenant project management system",
+  "schema": {
+    "models": [
+      {
+        "name": "workspace",
+        "fields": [
+          {
+            "identifier": "system_dashboard_id",
+            "description": "An Auto Generated Relation Identifier for Easy Filter Purposes",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "hide": true, "unique": true },
+            "serial": 1,
+            "label": "System Dashboard ID",
+            "system_generated": true
+          },
+          {
+            "identifier": "name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 2,
+            "label": "Workspace Name"
+          },
+          {
+            "identifier": "description",
+            "input_type": "string",
+            "field_type": "multiline",
+            "validation": {},
+            "serial": 3,
+            "label": "Description"
+          },
+          {
+            "identifier": "settings",
+            "input_type": "object",
+            "field_type": "object",
+            "sub_field_info": [
+              {
+                "identifier": "default_view",
+                "input_type": "string",
+                "field_type": "list",
+                "validation": {
+                  "fixed_list_elements": ["List", "Board", "Calendar", "Gantt"]
+                },
+                "serial": 1,
+                "label": "Default View",
+                "parent_field": "settings"
+              },
+              {
+                "identifier": "time_tracking_enabled",
+                "input_type": "bool",
+                "field_type": "boolean",
+                "validation": {},
+                "serial": 2,
+                "label": "Time Tracking Enabled",
+                "parent_field": "settings"
+              }
+            ],
+            "validation": {},
+            "serial": 4,
+            "label": "Workspace Settings"
+          }
+        ],
+        "connections": [
+          {
+            "model": "project",
+            "relation": "has_many",
+            "type": "backward"
+          },
+          {
+            "model": "team_member",
+            "relation": "has_many",
+            "type": "backward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "project",
+        "fields": [
+          {
+            "identifier": "name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 1,
+            "label": "Project Name"
+          },
+          {
+            "identifier": "description",
+            "input_type": "string",
+            "field_type": "multiline",
+            "validation": {},
+            "serial": 2,
+            "label": "Description"
+          },
+          {
+            "identifier": "status",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": [
+                "Planning",
+                "Active",
+                "On Hold",
+                "Completed",
+                "Cancelled"
+              ]
+            },
+            "serial": 3,
+            "label": "Status"
+          },
+          {
+            "identifier": "start_date",
+            "input_type": "string",
+            "field_type": "date",
+            "validation": {},
+            "serial": 4,
+            "label": "Start Date"
+          },
+          {
+            "identifier": "end_date",
+            "input_type": "string",
+            "field_type": "date",
+            "validation": {},
+            "serial": 5,
+            "label": "End Date"
+          },
+          {
+            "identifier": "priority",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": ["Low", "Medium", "High", "Critical"]
+            },
+            "serial": 6,
+            "label": "Priority"
+          }
+        ],
+        "connections": [
+          {
+            "model": "workspace",
+            "relation": "has_one",
+            "type": "forward"
+          },
+          {
+            "model": "task",
+            "relation": "has_many",
+            "type": "backward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "task",
+        "fields": [
+          {
+            "identifier": "title",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 1,
+            "label": "Task Title"
+          },
+          {
+            "identifier": "description",
+            "input_type": "string",
+            "field_type": "multiline",
+            "validation": {},
+            "serial": 2,
+            "label": "Description"
+          },
+          {
+            "identifier": "status",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": ["To Do", "In Progress", "Review", "Done"]
+            },
+            "serial": 3,
+            "label": "Status"
+          },
+          {
+            "identifier": "priority",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": ["Low", "Medium", "High", "Critical"]
+            },
+            "serial": 4,
+            "label": "Priority"
+          },
+          {
+            "identifier": "due_date",
+            "input_type": "string",
+            "field_type": "date",
+            "validation": {},
+            "serial": 5,
+            "label": "Due Date"
+          },
+          {
+            "identifier": "estimated_hours",
+            "input_type": "double",
+            "field_type": "number",
+            "validation": {},
+            "serial": 6,
+            "label": "Estimated Hours"
+          },
+          {
+            "identifier": "actual_hours",
+            "input_type": "double",
+            "field_type": "number",
+            "validation": {},
+            "serial": 7,
+            "label": "Actual Hours"
+          },
+          {
+            "identifier": "attachments",
+            "input_type": "string",
+            "field_type": "media",
+            "validation": { "is_gallery": true },
+            "serial": 8,
+            "label": "Attachments"
+          },
+          {
+            "identifier": "checklist",
+            "input_type": "repeated",
+            "field_type": "repeated",
+            "sub_field_info": [
+              {
+                "identifier": "_id",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "hide": true, "unique": true },
+                "serial": 1,
+                "label": "ID",
+                "system_generated": true,
+                "parent_field": "checklist"
+              },
+              {
+                "identifier": "item",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 2,
+                "label": "Checklist Item",
+                "parent_field": "checklist"
+              },
+              {
+                "identifier": "completed",
+                "input_type": "bool",
+                "field_type": "boolean",
+                "validation": {},
+                "serial": 3,
+                "label": "Completed",
+                "parent_field": "checklist"
+              }
+            ],
+            "validation": {},
+            "serial": 9,
+            "label": "Checklist"
+          }
+        ],
+        "connections": [
+          {
+            "model": "project",
+            "relation": "has_one",
+            "type": "forward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "team_member",
+        "fields": [
+          {
+            "identifier": "name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 1,
+            "label": "Name"
+          },
+          {
+            "identifier": "email",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true, "unique": true },
+            "serial": 2,
+            "label": "Email"
+          },
+          {
+            "identifier": "role",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": ["Owner", "Admin", "Member", "Viewer"]
+            },
+            "serial": 3,
+            "label": "Role"
+          },
+          {
+            "identifier": "avatar",
+            "input_type": "string",
+            "field_type": "media",
+            "sub_field_info": [
+              {
+                "identifier": "url",
+                "input_type": "string",
+                "field_type": "text",
+                "parent_field": "avatar"
+              },
+              {
+                "identifier": "id",
+                "input_type": "string",
+                "field_type": "text",
+                "parent_field": "avatar"
+              },
+              {
+                "identifier": "file_name",
+                "input_type": "string",
+                "field_type": "text",
+                "parent_field": "avatar"
+              }
+            ],
+            "validation": {},
+            "serial": 4,
+            "label": "Avatar"
+          }
+        ],
+        "connections": [
+          {
+            "model": "workspace",
+            "relation": "has_one",
+            "type": "forward"
+          }
+        ],
+        "has_connections": true
+      }
+    ]
+  },
+  "project_type": 1,
+  "project_secret_key": "PM_SECRET_KEY_789012",
+  "tenant_model_name": "workspace",
+  "per_tenant_separate_database": false,
+  "settings": {
+    "locals": ["en"]
+  },
+  "roles": {
+    "admin": {
+      "system_generated": true,
+      "is_admin": true
+    },
+    "owner": {
+      "api_permissions": {
+        "project": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "task": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "team_member": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        }
+      }
+    },
+    "member": {
+      "api_permissions": {
+        "project": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "task": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "own"
+        },
+        "team_member": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        }
+      }
+    },
+    "viewer": {
+      "api_permissions": {
+        "project": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "task": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "team_member": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        }
+      }
+    }
+  }
+}

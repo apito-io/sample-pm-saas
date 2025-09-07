@@ -1,0 +1,18 @@
+{
+  "_id": "508a4cb8-6ffc-4989-bb8d-f02e4d5df35a",
+  "actual_hours": 634.0597826129086,
+  "attachments": "https://images.unsplash.com/photo-1500000496761?w=800",
+  "checklist": [
+    {
+      "_id": "Sample _id for array",
+      "completed": false,
+      "item": "Sample item for array"
+    }
+  ],
+  "description": "This is sample multiline content.",
+  "due_date": "2025-08-20",
+  "estimated_hours": 334.0191786111057,
+  "priority": "Medium",
+  "status": "Review",
+  "title": "Complete task Guide"
+}

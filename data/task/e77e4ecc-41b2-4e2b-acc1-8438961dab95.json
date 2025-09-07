@@ -1,0 +1,23 @@
+{
+  "_id": "e77e4ecc-41b2-4e2b-acc1-8438961dab95",
+  "actual_hours": 834.8796739962529,
+  "attachments": "https://images.unsplash.com/photo-1500000448484?w=800",
+  "checklist": [
+    {
+      "_id": "Sample _id for array",
+      "completed": true,
+      "item": "Sample item for array"
+    },
+    {
+      "_id": "Sample _id for array",
+      "completed": false,
+      "item": "Sample item for array"
+    }
+  ],
+  "description": "This is sample multiline content.",
+  "due_date": "2024-10-26",
+  "estimated_hours": 176.42838947566136,
+  "priority": "Critical",
+  "status": "To Do",
+  "title": "Amazing task"
+}

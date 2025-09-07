@@ -1,0 +1,53 @@
+{
+  "70c7ffd9-63c5-4393-953a-9dc0495f7c9e": {
+    "project": {
+      "ids": [
+        "f45cca4c-cb1c-4adc-8833-a0d5b3f27956",
+        "7fb2dd38-ae17-4c1f-8411-f2de713d9966",
+        "6952917f-07f2-4a12-8516-8ee85e1953f2"
+      ],
+      "relation_type": "has_many"
+    },
+    "team_member": {
+      "ids": [
+        "5dafea67-7653-4899-86de-3e20cd4d3f8e",
+        "383f37a4-23de-4f40-ac8f-295147c8da98",
+        "9ff9e71b-9643-487e-8309-026305e05747"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "7724ff34-7272-4fdf-9590-de446022c020": {
+    "project": {
+      "ids": [
+        "7fb2dd38-ae17-4c1f-8411-f2de713d9966",
+        "9fe54047-a2da-4ff9-af8b-f7e499704e45",
+        "b8d2c98b-7f8c-4a60-b30a-018ca4f4543f"
+      ],
+      "relation_type": "has_many"
+    },
+    "team_member": {
+      "ids": [
+        "75c8b13f-c9c5-4243-8f05-b91b978297e7",
+        "dc1982c9-1ee6-4d55-81ff-a50a223e3773"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "7ebdf7d1-b702-45d5-b24c-f9b3a7b77ef1": {
+    "project": {
+      "ids": [
+        "c08283d8-3cdc-452c-b55a-1ab33d47b590"
+      ],
+      "relation_type": "has_many"
+    },
+    "team_member": {
+      "ids": [
+        "9ff9e71b-9643-487e-8309-026305e05747",
+        "151a4610-ca46-47fd-bf1b-87a9e8b22da9",
+        "dc1982c9-1ee6-4d55-81ff-a50a223e3773"
+      ],
+      "relation_type": "has_many"
+    }
+  }
+}

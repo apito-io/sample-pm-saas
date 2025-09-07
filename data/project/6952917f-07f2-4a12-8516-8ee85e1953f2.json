@@ -1,0 +1,9 @@
+{
+  "_id": "6952917f-07f2-4a12-8516-8ee85e1953f2",
+  "description": "This is sample multiline content.",
+  "end_date": "2024-03-01",
+  "name": "Sample project",
+  "priority": "Medium",
+  "start_date": "2025-06-17",
+  "status": "Planning"
+}

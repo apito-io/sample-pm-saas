@@ -1,0 +1,18 @@
+{
+  "_id": "fccb001d-30e7-4a7f-a905-dca34d868b52",
+  "actual_hours": 516.0194218822454,
+  "attachments": "https://images.unsplash.com/photo-1500000834951?w=800",
+  "checklist": [
+    {
+      "_id": "Sample _id for array",
+      "completed": false,
+      "item": "Sample item for array"
+    }
+  ],
+  "description": "This is sample multiline content.",
+  "due_date": "2025-07-15",
+  "estimated_hours": 284.95953237658,
+  "priority": "High",
+  "status": "Done",
+  "title": "Amazing task"
+}
