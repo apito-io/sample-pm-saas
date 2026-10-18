@@ -1,6 +1,6 @@
 # Project Management SaaS - Apito Engine Template
 
-🚀 **A complete project management SaaS platform with workspace-based multi-tenancy and team collaboration**
+🚀 **A project management SaaS platform with workspace-based multi-tenancy and team collaboration**
 
 [![Apito Engine](https://img.shields.io/badge/Apito-Engine-blue?style=flat&logo=graphql)](https://apito.io)
 [![Project Type](https://img.shields.io/badge/Project%20Type-SaaS-red?style=flat)](#project-type)
